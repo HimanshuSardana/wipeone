@@ -20,9 +20,13 @@ deleteBtn.addEventListener("click", async () => {
 	statusEl.textContent = "Deleting...";
 	const result = await window.electronAPI.deleteFile(selectedFile);
 	if (result.success) {
-		// statusEl.textContent = "File securely deleted!";
-		statusEl.innerHTML =
-			"<span class='text-green-500'>File securely deleted!</span>";
+		statusEl.innerHTML = `
+			<span class='text-green-500'>File securely deleted!</span>
+			<div class='text-xs text-gray-400 mt-2'>
+				<p>Certificate: ${result.certPath}</p>
+				<p>Public Key: ${result.publicKeyPath}</p>
+			</div>
+		`;
 		deleteBtn.classList.add("hidden");
 		filePathEl.textContent = "";
 	} else {
