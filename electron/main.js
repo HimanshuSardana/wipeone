@@ -3,12 +3,17 @@ const path = require("path");
 const fs = require("fs");
 const { guttmannDelete } = require("./guttmann");
 const { buildCertificate } = require("./cert");
-const { signCertificate, getPublicKeyPath } = require("./cryptoUtils");
+const {
+	signCertificate,
+	getPublicKeyPath,
+	verifyCertificate,
+} = require("./cryptoUtils");
 
 function createWindow() {
 	const win = new BrowserWindow({
 		width: 600,
 		height: 400,
+		frame: false,
 		webPreferences: {
 			preload: path.join(__dirname, "preload.js"),
 		},
@@ -19,11 +24,15 @@ function createWindow() {
 app.whenReady().then(() => {
 	createWindow();
 
+	// IPC handlers
 	ipcMain.handle("select-file", async () => {
 		const { canceled, filePaths } = await dialog.showOpenDialog({
 			properties: ["openFile"],
 		});
-		return canceled ? null : filePaths[0];
+		if (canceled || filePaths.length === 0) {
+			return null;
+		}
+		return filePaths[0];
 	});
 
 	ipcMain.handle("delete-file", async (event, filePath) => {
@@ -64,6 +73,10 @@ app.whenReady().then(() => {
 		} catch (err) {
 			return { success: false, error: err.message };
 		}
+	});
+
+	ipcMain.handle("verify-signature", async (event, certContent, keyContent) => {
+		return verifyCertificate(certContent, keyContent);
 	});
 });
 

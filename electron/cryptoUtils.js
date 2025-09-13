@@ -40,8 +40,25 @@ function getPublicKeyPath() {
 	return PUBLIC_KEY_PATH;
 }
 
+function verifyCertificate(signedCertContent, publicKey) {
+  try {
+    const signedCert = JSON.parse(signedCertContent);
+    const { certificate, signature } = signedCert;
+
+    const verify = crypto.createVerify('SHA256');
+    verify.update(JSON.stringify(certificate));
+    verify.end();
+
+    return verify.verify(publicKey, signature, 'base64');
+  } catch (error) {
+    console.error("Verification error:", error);
+    return false;
+  }
+}
+
 module.exports = {
 	ensureKeyPair,
 	signCertificate,
 	getPublicKeyPath,
+	verifyCertificate,
 };
