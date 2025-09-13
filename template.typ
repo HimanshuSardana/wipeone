@@ -1,0 +1,180 @@
+#set page(margin: (x: 2cm, y: 2.5cm))
+#set text(font: "Inter", size: 10pt)
+
+// Header with gradient-like effect
+#rect(
+  width: 100%,
+  height: 30pt,
+  inset: (x: 20pt),
+  fill: gradient.linear(blue.darken(20%), blue),
+  stroke: none,
+  radius: 6pt,
+)[
+  #align(horizon)[
+    #set text(fill: white, weight: "bold", size: 11pt)
+    #grid(
+      columns: (1fr, auto),
+      align: (left, right),
+      [*Wipe Report*], [*Date*: 13th September, 2025 | *Time*: 01:09 PM],
+    )
+  ]
+]
+
+// #v(5pt)
+
+#align(left)[
+  #text(
+    size: 32pt,
+    weight: "bold",
+    fill: blue.darken(30%),
+  )[*Wipe Report*]
+]
+#v(-5mm)
+#align(left)[
+  #rect(
+    fill: gray.lighten(80%),
+    stroke: none,
+    radius: 4pt,
+    inset: 12pt,
+  )[
+    #set text(size: 9pt, style: "italic")
+    #set align(left)
+    This document provides a comprehensive report on the file wipe operation \
+    performed using WipeOne. It includes details about the wipe process, \
+    results, and an audit trail for transparency and accountability.
+  ]
+]
+
+#v(20pt)
+
+// Success status with icon-like styling
+#rect(
+  width: 100%,
+  fill: green.lighten(85%),
+  stroke: 1.5pt + green.darken(20%),
+  radius: 6pt,
+  inset: 15pt,
+)[
+  #set text(size: 11pt)
+  #grid(
+    columns: (auto, 1fr),
+    column-gutter: 15pt,
+    align: (left, left),
+    [
+      #circle(
+        radius: 8pt,
+        fill: green,
+        stroke: none,
+      )[
+        #place(dx: -2pt, dy: -3pt)[
+          #text(fill: white, size: 8pt, weight: "bold")[✓]
+        ]
+      ]
+    ],
+    [
+      *Result*: #text(fill: green.darken(30%), weight: "bold")[Success] \
+      *Log*: #text(style: "italic", fill: gray.darken(20%))[File successfully wiped.]
+    ],
+  )
+]
+
+#v(20pt)
+
+// Section header with better styling
+#text(size: 14pt, weight: "bold", fill: blue.darken(30%))[Wipe Details]
+#v(-2mm)
+#line(length: 100%, stroke: 1pt + blue.lighten(60%))
+#v(-2mm)
+
+// Improved table styling
+#set text(size: 9pt)
+#table(
+  columns: (120pt, 1fr),
+  stroke: 1.0pt + gray.lighten(50%),
+  fill: (x, y) => if calc.odd(y) { gray.lighten(80%) } else { white },
+  inset: 8pt,
+  [*Wipe ID*],
+  [#text(font: "Courier New")[1ec03d37-bad0-4b8d-9a05-e39182cf3999]],
+
+  [*Wipe Name*], [#text(weight: "semibold")[WipeOne]],
+  [*Timestamp*], [#text(font: "Courier New")[2025-09-12T19:39:29.463Z]],
+  [*Target Path*],
+  [#text(
+    font: "Courier New",
+    size: 8pt,
+  )[/home/himanshu/assignments/data_science/lab_01/solution.pdf]],
+)
+
+
+// Audit trail section
+#text(size: 14pt, weight: "bold", fill: blue.darken(30%))[Audit Trail]
+
+#v(-2mm)
+#set text(size: 8pt)
+#table(
+  columns: (120pt, 1fr),
+  stroke: (x, y) => (
+    left: none,
+    right: none,
+    top: if y == 0 { 1pt + gray.lighten(40%) } else {
+      0.5pt + gray.lighten(70%)
+    },
+    bottom: 0.5pt + gray.lighten(70%),
+  ),
+  fill: (x, y) => if y == 0 {
+    blue.lighten(85%)
+  } else if calc.odd(y) {
+    gray.lighten(97%)
+  } else {
+    white
+  },
+  inset: 6pt,
+
+  // Header row
+  [*Timestamp*], [*Message*],
+
+  // Data rows with better formatting
+  [#text(font: "Courier New")[19:39:29.443Z]],
+  [#text(weight: "semibold", fill: blue.darken(20%))[Wipe started]],
+
+  [#text(font: "Courier New")[19:39:29.443Z]],
+  [Calculating number of passes...],
+
+  [#text(font: "Courier New")[19:39:29.443Z]],
+  [#text(fill: orange.darken(20%))[Number of passes: 35]],
+
+  [#text(font: "Courier New")[19:39:29.443Z]], [Overwrite pass 1 of 35],
+  [#text(font: "Courier New")[19:39:29.444Z]], [Overwrite pass 2 of 35],
+  [#text(font: "Courier New")[19:39:29.444Z]], [Overwrite pass 3 of 35],
+  [#text(font: "Courier New")[19:39:29.445Z]], [Overwrite pass 4 of 35],
+  [#text(font: "Courier New")[19:39:29.445Z]], [Overwrite pass 5 of 35],
+  [#text(font: "Courier New")[19:39:29.446Z]], [Overwrite pass 6 of 35],
+  [#text(font: "Courier New")[19:39:29.447Z]], [Overwrite pass 7 of 35],
+  [#text(font: "Courier New")[19:39:29.447Z]], [Overwrite pass 8 of 35],
+  // [#text(font: "Courier New")[19:39:29.448Z]], [Overwrite pass 9 of 35],
+  // [#text(font: "Courier New")[19:39:29.448Z]], [Overwrite pass 10 of 35],
+  // [#text(font: "Courier New")[19:39:29.448Z]], [Overwrite pass 11 of 35],
+  // [#text(font: "Courier New")[19:39:29.449Z]], [Overwrite pass 12 of 35],
+  // [#text(font: "Courier New")[19:39:29.449Z]], [Overwrite pass 13 of 35],
+  // [#text(font: "Courier New")[19:39:29.449Z]], [Overwrite pass 14 of 35],
+  // [#text(font: "Courier New")[19:39:29.449Z]], [Overwrite pass 15 of 35],
+  // [#text(font: "Courier New")[19:39:29.450Z]], [Overwrite pass 16 of 35],
+  // [#text(font: "Courier New")[19:39:29.450Z]], [Overwrite pass 17 of 35],
+  // [#text(font: "Courier New")[19:39:29.450Z]], [Overwrite pass 18 of 35],
+)
+
+#v(15pt)
+
+// Footer with completion indicator
+#align(center)[
+  #rect(
+    width: 60%,
+    fill: gray.lighten(90%),
+    stroke: none,
+    radius: 4pt,
+    inset: 8pt,
+  )[
+    #set text(size: 8pt, fill: gray.darken(40%), style: "italic")
+    Report generated by WipeOne Security Suite
+  ]
+]
